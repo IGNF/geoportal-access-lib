@@ -1,6 +1,6 @@
 # Bibliothèque d'accès aux services Géoplateforme, version 4.0.0
 
-**26/11/2026 : 4.0.0**
+**03/12/2026 : 4.0.0**
 
 > release of geoportal access library
 
@@ -8,7 +8,7 @@
 
 **Changement de licence : le projet passe de CeCILL-B à AGPL-3.0-or-later.**
 
-Geocodage : correction de la recherche de POI contenant des catégories avec des virgules.
+Mise à jour de la documentation et evolution de la construction des requêtes de geocodage.
 
 ## Changelog
 
@@ -16,7 +16,7 @@ Geocodage : correction de la recherche de POI contenant des catégories avec des
 
 * [Changed]
 
-  - licence : passage de CeCILL-B à GNU AGPL v3 ou ultérieure (LICENSE, LICENCE.md, package.json, en-tête des bundles, jsdoc)
+  - licence : passage de CeCILL-B à GNU AGPL v3 ou ultérieure (LICENSE, LICENCE.md, package.json, en-tête des bundles, jsdoc) (#98)
   - search : guillemets autour des catégories dans la construction des requêtes de geocodage (#97)
   - documentation : mise à jour de la documentation opensource du projet (#96)
 
