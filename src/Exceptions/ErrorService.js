@@ -14,9 +14,10 @@
  *
  */
 
-class ErrorService {
+class ErrorService extends Error {
 
-    constructor(error) {
+    constructor (error) {
+        super();
         if (!(this instanceof ErrorService)) {
             throw new TypeError("ErrorService constructor cannot be called as a function.");
         }
@@ -35,6 +36,7 @@ class ErrorService {
         this.name = "ErrorService";
         this.stack = (new Error()).stack;
     }
+
 }
 
 /**
@@ -61,16 +63,5 @@ ErrorService.TYPE_USEERR = "USAGE_ERROR";
  * @static
  */
 ErrorService.TYPE_UNKERR = "UNKNOWN_ERROR";
-
-/**
- * @lends module:ErrorService
- */
-ErrorService.prototype = Object.create(Error.prototype, {
-    constructor : {
-        value : ErrorService,
-        writable : true,
-        configurable : true
-    }
-});
 
 export default ErrorService;
