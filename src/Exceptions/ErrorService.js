@@ -13,24 +13,30 @@
  * @param {status} [error.status=-1] - Error status : when {@link Gp.Error.TYPE_SRVERR}, gives the [HTTP status of the underlying web service response]{@link https://en.wikipedia.org/wiki/List_of_HTTP_status_codes}.
  *
  */
-function ErrorService (error) {
-    if (!(this instanceof ErrorService)) {
-        throw new TypeError("ErrorService constructor cannot be called as a function.");
+
+class ErrorService extends Error {
+
+    constructor (error) {
+        super();
+        if (!(this instanceof ErrorService)) {
+            throw new TypeError("ErrorService constructor cannot be called as a function.");
+        }
+
+        var e = error;
+        if (typeof error === "string" || error instanceof String) {
+            this.message = error;
+            this.status = -1;
+            this.type = ErrorService.TYPE_UNKERR;
+        } else {
+            this.message = e.message || "undefined!?";
+            this.type = e.type;
+            this.status = e.status || -1;
+        }
+
+        this.name = "ErrorService";
+        this.stack = (new Error()).stack;
     }
 
-    var e = error;
-    if (typeof error === "string" || error instanceof String) {
-        this.message = error;
-        this.status = -1;
-        this.type = ErrorService.TYPE_UNKERR;
-    } else {
-        this.message = e.message || "undefined!?";
-        this.type = e.type;
-        this.status = e.status || -1;
-    }
-
-    this.name = "ErrorService";
-    this.stack = (new Error()).stack;
 }
 
 /**
@@ -57,16 +63,5 @@ ErrorService.TYPE_USEERR = "USAGE_ERROR";
  * @static
  */
 ErrorService.TYPE_UNKERR = "UNKNOWN_ERROR";
-
-/**
- * @lends module:ErrorService
- */
-ErrorService.prototype = Object.create(Error.prototype, {
-    constructor : {
-        value : ErrorService,
-        writable : true,
-        configurable : true
-    }
-});
 
 export default ErrorService;

@@ -24,6 +24,8 @@ Mise à jour de la documentation et evolution de la construction des requêtes d
 
 * [Fixed]
 
+  - utilise le style et le format marqués current:true, ou le premier élément si aucun n’est marqué.
+  
 * [Deprecated]
 
 * [Security]
