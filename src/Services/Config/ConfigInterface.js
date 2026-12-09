@@ -32,6 +32,19 @@ function ConfigInterface () {
     this.tileMatrixSets = {};
 }
 
+function getCurrentOrFirst (items) {
+    if (!items || items.length === 0) {
+        return;
+    }
+
+    for (var i = 0; i < items.length; i++) {
+        if (items[i].current === true) {
+            return items[i];
+        }
+    }
+    return items[0];
+}
+
 ConfigInterface.prototype = {
 
     /*
@@ -196,18 +209,13 @@ ConfigInterface.prototype = {
                 }
 
                 if (service !== "WFS") {
-                    const wmsTypeRegex = /\/v\//;
-                    // WMS vector style always empty (not in getCap)
-                    if (wmsTypeRegex.test(params.url)) {
-                        params.styles = " ";
-                    } else {
-                        // WMS raster style is defined in getCap
-                        params.styles = layerConf.styles[0].name;
-                    }
+                    var defaultStyle = getCurrentOrFirst(layerConf.styles);
+                    params.styles = defaultStyle ? defaultStyle.name : "";
                 }
 
                 params.version = layerConf.serviceParams.version;
-                params.format = (layerConf.formats && layerConf.formats.length) ? layerConf.formats[0].name : "";
+                var defaultFormat = getCurrentOrFirst(layerConf.formats);
+                params.format = defaultFormat ? defaultFormat.name : "";
                 params.projection = layerConf.defaultProjection;
 
                 // get layer info and constraints
